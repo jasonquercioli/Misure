@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le mie misure</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icona-192.png"><link rel="apple-touch-icon" href="icona-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Misure">
+<style>
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;src:url(font-400.woff2)}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;src:url(font-700.woff2)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16130f);--ink:light-dark(#1b1714,#f6f1ec);--soft:light-dark(#5f5751,#b9aea5);--line:light-dark(#ddd6d0,#3b352f);--field:light-dark(#f5f1ee,#241f1a);
+--p:#b3152f;--o:#0b5cad;--go:#17733a;--pm:light-dark(#b3152f,#ff7b8c);--om:light-dark(#0b5cad,#6cb2ff);--gom:light-dark(#17733a,#6fd193);--warn:light-dark(#8a4b00,#ffb75e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 "Atkinson Hyperlegible",Verdana,sans-serif}
+[hidden]{display:none!important}
+#app{height:100%;max-width:620px;margin:auto;display:flex;flex-direction:column}
+main{flex:1;overflow-y:auto;padding:calc(18px + env(safe-area-inset-top)) 16px 24px}
+section{min-height:100%;display:flex;flex-direction:column;gap:14px}
+h1{font-size:32px;line-height:1.08;margin:0}h2{font-size:21px;margin:14px 0 0}p{margin:0}
+.soft{color:var(--soft);font-size:16px}
+button{font:inherit;font-weight:700;color:inherit;border:0;border-radius:16px;min-height:48px;padding:10px 18px;background:var(--field);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:4px solid var(--om);outline-offset:2px}
+.tile{flex:1;min-height:176px;color:#fff;text-align:left;padding:22px;border-radius:26px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}
+.tile b{font-size:clamp(28px,8vw,40px);line-height:1.05;display:block}.tile span span{font-weight:400;display:block;margin-top:10px}
+.tile svg{width:clamp(76px,24vw,130px)}
+.p{background:var(--p);color:#fff}.o{background:var(--o);color:#fff}.go{background:var(--go);color:#fff}
+.big{min-height:76px;font-size:26px;border-radius:22px;width:100%}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+nav button{min-height:56px}[aria-pressed=true],[aria-current=page]{background:var(--ink);color:var(--bg)}
+label{font-weight:700;font-size:20px;display:block}
+label small{font-weight:400;color:var(--soft);font-size:16px;display:block}
+input{font:700 40px/1 "Atkinson Hyperlegible",Verdana,sans-serif;width:100%;height:78px;margin-top:6px;padding:0 16px;text-align:center;color:var(--ink);background:var(--field);border:2px solid var(--soft);border-radius:18px}
+input::placeholder{color:var(--soft);opacity:.55;font-weight:400}
+form{display:flex;flex-direction:column;gap:16px}
+.err{color:var(--pm);font-weight:700}.err:empty{display:none}
+.ring{position:relative;width:min(320px,82vw);margin:auto}.ring svg{display:block;transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font-size:76px;line-height:1;font-variant-numeric:tabular-nums}
+.res{font-size:58px;font-weight:700;line-height:1.05}
+.note{border:2px solid var(--warn);border-radius:16px;padding:14px;font-size:17px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.per{display:grid;grid-template-columns:56px 1fr 56px;align-items:center;text-align:center;font-weight:700}.per button{font-size:26px;padding:0}.per button:disabled{opacity:.3}
+.avg{color:#fff;border-radius:22px;padding:18px 20px}.avg b{display:block;font-size:52px;line-height:1.1}
+dl{margin:0}dl div{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:700}dd{margin:0;text-align:right;font-weight:700;font-size:24px;line-height:1.2}dl .soft{grid-column:1/-1}
+#chart{width:100%;height:220px;display:block}#chart text{fill:var(--soft);font-size:14px}
+.row{display:grid;grid-template-columns:60px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row .st,.row b+.st+.soft{display:block}
+.row b{font-size:22px;display:block;line-height:1.2}.row button{font-size:16px;padding:8px 12px}
+.ok{color:var(--gom)}.bad{color:var(--pm)}.st{font-size:16px;font-weight:700}
+.txt{font-size:20px;height:60px;text-align:left}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}.two input{height:60px;font-size:28px}
+.demo{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:16px;color:var(--soft)}.demo button{font-size:16px;min-height:44px}
+</style></head><body><div id="app"><main>
+
+<section id="v-wait"><p class="soft">Apro le misure…</p></section>
+<section id="v-msg" hidden><h1>L’app non è ancora pronta</h1><p id="msg"></p><button id="msgout">Esci dall’account</button></section>
+<section id="v-login" hidden><h1>Le mie misure</h1><p>Entra con l’email e la password scelte per l’app. Serve solo la prima volta su ogni telefono.</p>
+<form id="f-in" novalidate><label>Email<input class="txt" id="email" type="email" autocomplete="username" autocapitalize="none"></label><label>Password<input class="txt" id="pass" type="password" autocomplete="current-password"></label>
+<p class="err" id="e-in" role="alert"></p><button class="big go" id="enter">Entra</button></form></section>
+<section id="v-home" hidden><h1>Cosa vuoi misurare?</h1>
+<button class="tile p" data-go="bp"><span><b>Pressione</b><span id="lastbp"></span></span>
+<svg viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" aria-hidden="true"><circle cx="52" cy="48" r="38" fill="#8d0d23"/><path d="M52 48 70 28M52 20v6M24 48h6M74 48h6M32 28l4 4"/><circle cx="52" cy="48" r="4" fill="#fff"/><path d="M52 86v8c0 16 30 16 38 4"/><path d="M90 98c-14-8-10-30 4-30s18 22 4 30l-4 10z" fill="#e8627a"/></svg></button>
+<button class="tile o" data-go="ox"><span><b>Saturazione</b><span id="lastox"></span></span>
+<svg viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 62h46c14 0 14 22 0 22H4" fill="#e9b796"/><path d="M36 28h62a14 14 0 0 1 14 14v20H36z" fill="#073f7a"/><path d="M36 84h76v8a14 14 0 0 1-14 14H36z" fill="#073f7a"/><path d="M48 46h10l5-9 8 16 5-7h22" stroke="#8fe3ff" stroke-width="5"/></svg></button>
+<div class="demo"><span id="sync"></span><button data-go="set">Impostazioni</button></div></section>
+
+<section id="v-bp" hidden><h1>Pressione</h1><p class="soft">Resta seduto e tranquillo 5 minuti, poi misura e copia qui i numeri dello strumento.</p>
+<form id="f-bp" novalidate><label>Massima <small>il numero più alto (SYS)</small><input id="sys" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="120"></label>
+<label>Minima <small>il secondo numero (DIA)</small><input id="dia" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="80"></label>
+<label>Battito del cuore <small>se lo strumento lo mostra (PULSE)</small><input id="bpm" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="70"></label>
+<p class="err" id="e-bp" role="alert"></p><button class="big go">Salva</button><button type="button" data-go="home">Annulla</button></form></section>
+
+<section id="v-ox" hidden><h1>Saturazione</h1><p>Metti lo strumento sul dito, tieni la mano ferma e premi Start.</p>
+<div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--field)" stroke-width="16"/><circle id="arc" cx="100" cy="100" r="88" fill="none" stroke="var(--om)" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100"/></svg><div><b id="clock">1:30</b><span class="soft" id="hint">un minuto e mezzo</span></div></div>
+<button class="big o" id="start">Start</button><button id="skip">Salta il timer e scrivi i valori</button><button data-go="home">Annulla</button></section>
+
+<section id="v-of" hidden><h1>Scrivi i valori</h1><p class="soft">Leggili sullo strumento prima di toglierlo dal dito.</p>
+<form id="f-ox" novalidate><label>Battito del cuore <small>indicato con PR o un cuore</small><input id="opr" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="70"></label>
+<label>Ossigenazione <small>indicata con SpO₂ o %</small><input id="spo" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="97"></label>
+<p class="err" id="e-ox" role="alert"></p><button class="big go">Salva</button><button type="button" data-go="home">Annulla</button></form></section>
+
+<section id="v-ok" hidden><h1 id="okh">Misura salvata</h1><p class="soft" id="okt"></p><p class="res" id="okv"></p><p id="oks"></p><p class="note" id="okn"></p>
+<button class="big go" data-go="home">Fatto</button><button id="okr">Vedi il riepilogo</button><button id="oke">Ho sbagliato, correggi</button></section>
+
+<section id="v-set" hidden><h1>Impostazioni</h1><p class="soft">Scrivi qui le soglie indicate dal medico. Valgono per tutti e due i telefoni.</p>
+<form id="f-set" novalidate><h2>Pressione alta, a partire da</h2><div class="two"><label>Massima<input id="ha" inputmode="numeric" maxlength="3"></label><label>Minima<input id="hb" inputmode="numeric" maxlength="3"></label></div>
+<h2>Pressione bassa, sotto</h2><div class="two"><label>Massima<input id="la" inputmode="numeric" maxlength="3"></label><label>Minima<input id="lb" inputmode="numeric" maxlength="3"></label></div>
+<h2>Saturazione</h2><div class="two"><label>Nella norma da<input id="ok" inputmode="numeric" maxlength="2"></label><label>Bassa fino a<input id="low" inputmode="numeric" maxlength="2"></label></div>
+<p class="err" id="e-set" role="alert"></p><button class="big go">Salva</button><button type="button" data-go="home">Annulla</button></form><button id="out">Esci dall’account</button><p class="err" id="e-out"></p></section>
+
+<section id="v-sum" hidden><h1>Riepilogo</h1>
+<div class="seg"><button id="k-bp">Pressione</button><button id="k-ox">Saturazione</button></div>
+<div class="seg"><button id="s-1">Giorno</button><button id="s-7">Settimana</button></div>
+<div class="per"><button id="prev" aria-label="Periodo precedente">‹</button><span id="when"></span><button id="next" aria-label="Periodo successivo">›</button></div>
+<div id="body"></div></section>
+</main>
+<nav id="nav" hidden><button id="n-home" data-go="home">Misura</button><button id="n-sum" data-go="sum">Riepilogo</button></nav></div>
+<script type="module" src="app.js"></script></body></html>
